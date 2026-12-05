@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dft-convergence-protocol"
+version = "1.0.0"
+description = "A documented, testable protocol for choosing plane-wave cut-offs and k-meshes in DFT within a stated tolerance"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Davis Munene", email = "davismunene02@gmail.com" }]
+requires-python = ">=3.10"
+keywords = ["dft", "convergence-testing", "quantum-espresso", "slurm", "hpc", "reproducibility"]
+dependencies = [
+    "numpy>=1.24",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "matplotlib>=3.7", "ruff>=0.4"]
+
+[project.urls]
+Homepage = "https://github.com/dr-davismunene/dft-convergence-protocol"
+Author = "https://dr-davismunene.github.io"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["convproto"]

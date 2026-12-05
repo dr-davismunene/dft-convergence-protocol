@@ -1,0 +1,23 @@
+&CONTROL
+  calculation = 'scf'
+  prefix = '$prefix'
+  pseudo_dir = './pseudo'
+  outdir = './tmp'
+  tprnfor = .true.
+  tstress = .true.
+/
+&SYSTEM
+  ibrav = 0
+  nat = $nat
+  ntyp = $ntyp
+  ecutwfc = $ecutwfc
+  ecutrho = $ecutrho
+/
+&ELECTRONS
+  conv_thr = 1.0d-10
+/
+$species_block
+$cell_block
+$positions_block
+K_POINTS automatic
+  $kmesh 0 0 0
